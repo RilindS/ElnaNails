@@ -20,7 +20,6 @@ export function Home() {
     <section><h2>Featured designs</h2><Gallery items={gallery.slice(0, 6)} /><p className="center"><Btn ghost to="/gallery">View full gallery</Btn></p></section>
     <section className="why"><h2>Why choose ElnaNails</h2><ul>{['Professional techniques','Premium products','Careful hygiene','Personal designs','Attention to detail','Your satisfaction'].map(x => <li key={x}>{x}</li>)}</ul></section>
     <section><h2>Kind words</h2><p className="center">Sample reviews. Replace with real client feedback.</p><div className="grid">{reviews.map(([n, t]) => <blockquote key={n}><span aria-label="5 stars">★★★★★</span><p>{t}</p><cite>{n}</cite></blockquote>)}</div></section>
-    <section className="center"><h2>On Instagram</h2><div className="insta">{photos.slice(2, 8).map(p => <Photo key={p} id={p} alt="Nail inspiration" />)}</div><a className="btn ghost" href={biz.instagram} target="_blank" rel="noreferrer">Follow on Instagram</a></section>
     <CTA />
   </>
 }
@@ -33,7 +32,7 @@ export const About = () => <>
   <CTA />
 </>
 export const Services = () => <>
-  <Head title="Services" text="Prices and durations are samples and may vary with length and design." />
+  <Head title="Services" text="Explore our nail care and design options." />
   {[...new Set(services.map(s => s.category))].map(c => <section key={c}><h2>{c}</h2><div className="grid">{services.filter(s => s.category === c).map(s => <ServiceCard full key={s.name} s={s} />)}</div></section>)}
 </>
 export function GalleryPage() {
@@ -45,10 +44,8 @@ export function GalleryPage() {
 }
 export const Contact = () => <><Head title="Contact" text="Questions about a design or a service? Write to us." />
   <section className="split top"><div>
-    <p><a href={`tel:${biz.phone.replace(/\s/g, '')}`}>{biz.phone}</a><br /><a href={`mailto:${biz.email}`}>{biz.email}</a><br />{biz.address}</p>
-    <p><a href={biz.instagram}>Instagram</a> and <a href={biz.facebook}>Facebook</a></p>
+    <p><a href={biz.facebook}>Facebook</a></p>
     {biz.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
-    <iframe title="Map" loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(biz.address)}&output=embed`} />
   </div>
   <Form button="Send message" subject="Contact message" done="Thank you. We will reply as soon as we can." fields={[['name','Full name','text'],['email','Email','email'],['phone','Phone number','tel'],['subject','Subject','text'],['message','Message','area']]} />
 </section></>

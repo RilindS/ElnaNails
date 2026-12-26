@@ -19,7 +19,7 @@ export const ServiceCard = ({ s, full }) => (
   <article className="card">
     <Photo id={s.photo} alt={s.name} className="arch" />
     <h3>{s.name}</h3><p>{s.text}</p>
-    <p className="meta">From €{s.price}{full && `, about ${s.mins} min`}</p>
+    {full && <p className="meta">About {s.mins} min</p>}
     <Link className="link" to={`/booking?service=${encodeURIComponent(s.name)}`}>Book now</Link>
   </article>
 )
